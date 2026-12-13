@@ -1,0 +1,2471 @@
+{
+  "schemaVersion": "2.0",
+  "generatedAt": "1970-01-01T00:00:00Z",
+  "valid": true,
+  "source": {
+    "language": "typescript",
+    "path": "src/flow/guarded-action-flow.ts"
+  },
+  "flow": {
+    "name": "GuardedActionFlow",
+    "startStepId": "step:CheckAction",
+    "span": {
+      "startLine": 460,
+      "startColumn": 1,
+      "endLine": 548,
+      "endColumn": 2
+    }
+  },
+  "nodes": [
+    {
+      "id": "decision-dispatch:step:AwaitDecision",
+      "kind": "decision_dispatch",
+      "name": "Decision",
+      "parentId": "step:AwaitDecision",
+      "phase": "execute",
+      "span": {
+        "startLine": 294,
+        "startColumn": 3,
+        "endLine": 309,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "decision-dispatch:step:CheckAction",
+      "kind": "decision_dispatch",
+      "name": "Decision",
+      "parentId": "step:CheckAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 240,
+        "startColumn": 3,
+        "endLine": 277,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "decision-dispatch:step:ConfirmAction",
+      "kind": "decision_dispatch",
+      "name": "Decision",
+      "parentId": "step:ConfirmAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 326,
+        "startColumn": 3,
+        "endLine": 363,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "decision-dispatch:step:PerformAction",
+      "kind": "decision_dispatch",
+      "name": "Decision",
+      "parentId": "step:PerformAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 380,
+        "startColumn": 3,
+        "endLine": 393,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "decision:rpc:decideAction:539:12",
+      "kind": "decision",
+      "name": "rpcResult",
+      "parentId": "rpc:decideAction",
+      "phase": "rpc",
+      "span": {
+        "startLine": 539,
+        "startColumn": 12,
+        "endLine": 539,
+        "endColumn": 86
+      },
+      "decision": {
+        "type": "rpcResult"
+      }
+    },
+    {
+      "id": "decision:rpc:decideFromDexWeb:546:12",
+      "kind": "decision",
+      "name": "rpcResult",
+      "parentId": "rpc:decideFromDexWeb",
+      "phase": "rpc",
+      "span": {
+        "startLine": 546,
+        "startColumn": 12,
+        "endLine": 546,
+        "endColumn": 30
+      },
+      "decision": {
+        "type": "rpcResult"
+      }
+    },
+    {
+      "id": "decision:rpc:getDexDisplay:521:12",
+      "kind": "decision",
+      "name": "rpcResult",
+      "parentId": "rpc:getDexDisplay",
+      "phase": "rpc",
+      "span": {
+        "startLine": 521,
+        "startColumn": 12,
+        "endLine": 534,
+        "endColumn": 6
+      },
+      "decision": {
+        "type": "rpcResult"
+      }
+    },
+    {
+      "id": "decision:rpc:getDexSummary:499:12",
+      "kind": "decision",
+      "name": "rpcResult",
+      "parentId": "rpc:getDexSummary",
+      "phase": "rpc",
+      "span": {
+        "startLine": 499,
+        "startColumn": 12,
+        "endLine": 506,
+        "endColumn": 6
+      },
+      "decision": {
+        "type": "rpcResult"
+      }
+    },
+    {
+      "id": "decision:step:AwaitDecision:301:14",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:AwaitDecision",
+      "condition": "taken === undefined",
+      "phase": "execute",
+      "span": {
+        "startLine": 301,
+        "startColumn": 14,
+        "endLine": 301,
+        "endColumn": 41
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:AwaitDecision:305:14",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:AwaitDecision",
+      "condition": "!(taken === undefined) \u0026\u0026 taken.decision === \"reject\"",
+      "phase": "execute",
+      "span": {
+        "startLine": 305,
+        "startColumn": 14,
+        "endLine": 305,
+        "endColumn": 42
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:AwaitDecision:308:12",
+      "kind": "decision",
+      "name": "goTo",
+      "parentId": "step:AwaitDecision",
+      "condition": "!(taken === undefined) \u0026\u0026 !(taken.decision === \"reject\")",
+      "phase": "execute",
+      "span": {
+        "startLine": 308,
+        "startColumn": 12,
+        "endLine": 308,
+        "endColumn": 40
+      },
+      "decision": {
+        "type": "goTo"
+      }
+    },
+    {
+      "id": "decision:step:AwaitUndo:410:12",
+      "kind": "decision",
+      "name": "goTo",
+      "parentId": "step:AwaitUndo",
+      "phase": "execute",
+      "span": {
+        "startLine": 410,
+        "startColumn": 12,
+        "endLine": 410,
+        "endColumn": 37
+      },
+      "decision": {
+        "type": "goTo"
+      }
+    },
+    {
+      "id": "decision:step:CheckAction:250:14",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:CheckAction",
+      "condition": "!checked.ok",
+      "phase": "execute",
+      "span": {
+        "startLine": 250,
+        "startColumn": 14,
+        "endLine": 250,
+        "endColumn": 41
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:CheckAction:273:14",
+      "kind": "decision",
+      "name": "goTo",
+      "parentId": "step:CheckAction",
+      "condition": "!(!checked.ok) \u0026\u0026 plan.needsApproval",
+      "phase": "execute",
+      "span": {
+        "startLine": 273,
+        "startColumn": 14,
+        "endLine": 273,
+        "endColumn": 42
+      },
+      "decision": {
+        "type": "goTo"
+      }
+    },
+    {
+      "id": "decision:step:CheckAction:276:12",
+      "kind": "decision",
+      "name": "goTo",
+      "parentId": "step:CheckAction",
+      "condition": "!(!checked.ok) \u0026\u0026 !(plan.needsApproval)",
+      "phase": "execute",
+      "span": {
+        "startLine": 276,
+        "startColumn": 12,
+        "endLine": 276,
+        "endColumn": 40
+      },
+      "decision": {
+        "type": "goTo"
+      }
+    },
+    {
+      "id": "decision:step:ConfirmAction:328:36",
+      "kind": "decision",
+      "name": "forceFail",
+      "parentId": "step:ConfirmAction",
+      "condition": "plan === undefined",
+      "phase": "execute",
+      "span": {
+        "startLine": 328,
+        "startColumn": 36,
+        "endLine": 328,
+        "endColumn": 71
+      },
+      "decision": {
+        "type": "forceFail"
+      }
+    },
+    {
+      "id": "decision:step:ConfirmAction:333:14",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:ConfirmAction",
+      "condition": "!(plan === undefined) \u0026\u0026 !checked.ok",
+      "phase": "execute",
+      "span": {
+        "startLine": 333,
+        "startColumn": 14,
+        "endLine": 333,
+        "endColumn": 41
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:ConfirmAction:341:14",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:ConfirmAction",
+      "condition": "!(plan === undefined) \u0026\u0026 !(!checked.ok) \u0026\u0026 (plan.needsApproval || checked.floor === \"always\") \u0026\u0026 !approved",
+      "phase": "execute",
+      "span": {
+        "startLine": 341,
+        "startColumn": 14,
+        "endLine": 341,
+        "endColumn": 41
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:ConfirmAction:358:16",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:ConfirmAction",
+      "condition": "!(plan === undefined) \u0026\u0026 !(!checked.ok) \u0026\u0026 !((plan.needsApproval || checked.floor === \"always\") \u0026\u0026 !approved) \u0026\u0026 plan.signedApproval || checked.signedApproval \u0026\u0026 problem !== undefined",
+      "phase": "execute",
+      "span": {
+        "startLine": 358,
+        "startColumn": 16,
+        "endLine": 358,
+        "endColumn": 43
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:ConfirmAction:362:12",
+      "kind": "decision",
+      "name": "goTo",
+      "parentId": "step:ConfirmAction",
+      "condition": "!(plan === undefined) \u0026\u0026 !(!checked.ok) \u0026\u0026 !((plan.needsApproval || checked.floor === \"always\") \u0026\u0026 !approved)",
+      "phase": "execute",
+      "span": {
+        "startLine": 362,
+        "startColumn": 12,
+        "endLine": 362,
+        "endColumn": 40
+      },
+      "decision": {
+        "type": "goTo"
+      }
+    },
+    {
+      "id": "decision:step:PerformAction:389:14",
+      "kind": "decision",
+      "name": "goTo",
+      "parentId": "step:PerformAction",
+      "condition": "undoAfterMs !== null",
+      "phase": "execute",
+      "span": {
+        "startLine": 389,
+        "startColumn": 14,
+        "endLine": 389,
+        "endColumn": 38
+      },
+      "decision": {
+        "type": "goTo"
+      }
+    },
+    {
+      "id": "decision:step:PerformAction:392:12",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:PerformAction",
+      "condition": "!(undoAfterMs !== null)",
+      "phase": "execute",
+      "span": {
+        "startLine": 392,
+        "startColumn": 12,
+        "endLine": 392,
+        "endColumn": 36
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "decision:step:RecordFailure:454:12",
+      "kind": "decision",
+      "name": "forceFail",
+      "parentId": "step:RecordFailure",
+      "phase": "execute",
+      "span": {
+        "startLine": 454,
+        "startColumn": 12,
+        "endLine": 454,
+        "endColumn": 59
+      },
+      "decision": {
+        "type": "forceFail"
+      }
+    },
+    {
+      "id": "decision:step:UndoAction:432:12",
+      "kind": "decision",
+      "name": "gracefulComplete",
+      "parentId": "step:UndoAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 432,
+        "startColumn": 12,
+        "endLine": 432,
+        "endColumn": 38
+      },
+      "decision": {
+        "type": "gracefulComplete"
+      }
+    },
+    {
+      "id": "resource:attribute:actionAdvice",
+      "kind": "attribute",
+      "name": "action-advice",
+      "span": {
+        "startLine": 204,
+        "startColumn": 29,
+        "endLine": 204,
+        "endColumn": 72
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:actionArguments",
+      "kind": "attribute",
+      "name": "action-arguments",
+      "span": {
+        "startLine": 214,
+        "startColumn": 32,
+        "endLine": 214,
+        "endColumn": 78
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:actionPlan",
+      "kind": "attribute",
+      "name": "action-plan",
+      "span": {
+        "startLine": 206,
+        "startColumn": 27,
+        "endLine": 206,
+        "endColumn": 106
+      },
+      "resource": {
+        "valueType": "ActionPlan"
+      }
+    },
+    {
+      "id": "resource:attribute:actionRequest",
+      "kind": "attribute",
+      "name": "action-request",
+      "span": {
+        "startLine": 199,
+        "startColumn": 30,
+        "endLine": 199,
+        "endColumn": 75
+      },
+      "resource": {
+        "valueType": "unknown"
+      }
+    },
+    {
+      "id": "resource:attribute:actionState",
+      "kind": "attribute",
+      "name": "action-state",
+      "span": {
+        "startLine": 200,
+        "startColumn": 28,
+        "endLine": 200,
+        "endColumn": 70
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:actionStatus",
+      "kind": "attribute",
+      "name": "action-status",
+      "span": {
+        "startLine": 203,
+        "startColumn": 29,
+        "endLine": 203,
+        "endColumn": 72
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:actionSubtitle",
+      "kind": "attribute",
+      "name": "action-subtitle",
+      "span": {
+        "startLine": 202,
+        "startColumn": 31,
+        "endLine": 202,
+        "endColumn": 76
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:actionTitle",
+      "kind": "attribute",
+      "name": "action-title",
+      "span": {
+        "startLine": 201,
+        "startColumn": 28,
+        "endLine": 201,
+        "endColumn": 70
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:agentReason",
+      "kind": "attribute",
+      "name": "agent-reason",
+      "span": {
+        "startLine": 216,
+        "startColumn": 28,
+        "endLine": 216,
+        "endColumn": 70
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:agentSession",
+      "kind": "attribute",
+      "name": "agent-session",
+      "span": {
+        "startLine": 220,
+        "startColumn": 29,
+        "endLine": 220,
+        "endColumn": 123
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:approvalExpiresAt",
+      "kind": "attribute",
+      "name": "approval-expires-at",
+      "span": {
+        "startLine": 207,
+        "startColumn": 34,
+        "endLine": 207,
+        "endColumn": 83
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:decidedBy",
+      "kind": "attribute",
+      "name": "decided-by",
+      "span": {
+        "startLine": 217,
+        "startColumn": 26,
+        "endLine": 217,
+        "endColumn": 66
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:decision",
+      "kind": "attribute",
+      "name": "decision",
+      "span": {
+        "startLine": 208,
+        "startColumn": 25,
+        "endLine": 208,
+        "endColumn": 97
+      },
+      "resource": {
+        "valueType": "Decision"
+      }
+    },
+    {
+      "id": "resource:attribute:failure",
+      "kind": "attribute",
+      "name": "failure",
+      "span": {
+        "startLine": 212,
+        "startColumn": 24,
+        "endLine": 212,
+        "endColumn": 61
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:gateSummary",
+      "kind": "attribute",
+      "name": "gate-summary",
+      "span": {
+        "startLine": 215,
+        "startColumn": 28,
+        "endLine": 215,
+        "endColumn": 70
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:outcome",
+      "kind": "attribute",
+      "name": "outcome",
+      "span": {
+        "startLine": 209,
+        "startColumn": 24,
+        "endLine": 209,
+        "endColumn": 93
+      },
+      "resource": {
+        "valueType": "Outcome"
+      }
+    },
+    {
+      "id": "resource:attribute:payloadHash",
+      "kind": "attribute",
+      "name": "payload-hash",
+      "span": {
+        "startLine": 205,
+        "startColumn": 28,
+        "endLine": 205,
+        "endColumn": 70
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:refusal",
+      "kind": "attribute",
+      "name": "refusal",
+      "span": {
+        "startLine": 211,
+        "startColumn": 24,
+        "endLine": 211,
+        "endColumn": 61
+      },
+      "resource": {
+        "valueType": "string"
+      }
+    },
+    {
+      "id": "resource:attribute:undoOutcome",
+      "kind": "attribute",
+      "name": "undo-outcome",
+      "span": {
+        "startLine": 210,
+        "startColumn": 28,
+        "endLine": 210,
+        "endColumn": 102
+      },
+      "resource": {
+        "valueType": "Outcome"
+      }
+    },
+    {
+      "id": "resource:channel:decisions",
+      "kind": "channel",
+      "name": "Decision",
+      "span": {
+        "startLine": 222,
+        "startColumn": 26,
+        "endLine": 222,
+        "endColumn": 96
+      },
+      "resource": {
+        "valueType": "Decision"
+      }
+    },
+    {
+      "id": "rpc:decideAction",
+      "kind": "rpc",
+      "name": "decideAction",
+      "span": {
+        "startLine": 538,
+        "startColumn": 3,
+        "endLine": 540,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "rpc:decideFromDexWeb",
+      "kind": "rpc",
+      "name": "decideFromDexWeb",
+      "span": {
+        "startLine": 543,
+        "startColumn": 3,
+        "endLine": 547,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "rpc:getDexDisplay",
+      "kind": "rpc",
+      "name": "getDexDisplay",
+      "span": {
+        "startLine": 520,
+        "startColumn": 3,
+        "endLine": 535,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "rpc:getDexSummary",
+      "kind": "rpc",
+      "name": "getDexSummary",
+      "span": {
+        "startLine": 498,
+        "startColumn": 3,
+        "endLine": 507,
+        "endColumn": 4
+      }
+    },
+    {
+      "id": "step:AwaitDecision",
+      "kind": "step",
+      "name": "AwaitDecision",
+      "phase": "wait_for+execute",
+      "span": {
+        "startLine": 481,
+        "startColumn": 60,
+        "endLine": 481,
+        "endColumn": 78
+      },
+      "metadata": {
+        "explanation": "Wait for a person to approve or reject this exact payload, from your approval front end through the API or from the Decide Action, until the approval window closes."
+      }
+    },
+    {
+      "id": "step:AwaitUndo",
+      "kind": "step",
+      "name": "AwaitUndo",
+      "phase": "wait_for+execute",
+      "span": {
+        "startLine": 481,
+        "startColumn": 120,
+        "endLine": 481,
+        "endColumn": 134
+      },
+      "metadata": {
+        "explanation": "Wait until the action's time is up."
+      }
+    },
+    {
+      "id": "step:CheckAction",
+      "kind": "step",
+      "name": "CheckAction",
+      "phase": "execute",
+      "start": true,
+      "span": {
+        "startLine": 481,
+        "startColumn": 31,
+        "endLine": 481,
+        "endColumn": 47
+      },
+      "metadata": {
+        "explanation": "Check the request again in the Worker: the tool, its input, its payload hash, and the action's own refusals; then decide whether it waits for approval."
+      }
+    },
+    {
+      "id": "step:ConfirmAction",
+      "kind": "step",
+      "name": "ConfirmAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 481,
+        "startColumn": 80,
+        "endLine": 481,
+        "endColumn": 98
+      },
+      "metadata": {
+        "explanation": "Check the request, its approval and its signature again just before acting, since a protected list, a key or the action's declaration can change while an approval waits."
+      }
+    },
+    {
+      "id": "step:PerformAction",
+      "kind": "step",
+      "name": "PerformAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 481,
+        "startColumn": 100,
+        "endLine": 481,
+        "endColumn": 118
+      },
+      "metadata": {
+        "explanation": "Perform the action, with the action ID as its idempotency identity, so a retry never acts twice."
+      }
+    },
+    {
+      "id": "step:RecordFailure",
+      "kind": "step",
+      "name": "RecordFailure",
+      "phase": "execute",
+      "span": {
+        "startLine": 481,
+        "startColumn": 153,
+        "endLine": 481,
+        "endColumn": 171
+      },
+      "metadata": {
+        "explanation": "Record why the check, the action or its undo failed after its retries, and fail the run."
+      }
+    },
+    {
+      "id": "step:UndoAction",
+      "kind": "step",
+      "name": "UndoAction",
+      "phase": "execute",
+      "span": {
+        "startLine": 481,
+        "startColumn": 136,
+        "endLine": 481,
+        "endColumn": 151
+      },
+      "metadata": {
+        "explanation": "Undo the action once, with the action ID as its idempotency identity."
+      }
+    },
+    {
+      "id": "wait:AwaitDecision:292:12",
+      "kind": "wait",
+      "name": "anyOf",
+      "parentId": "step:AwaitDecision",
+      "phase": "wait_for",
+      "span": {
+        "startLine": 292,
+        "startColumn": 12,
+        "endLine": 292,
+        "endColumn": 106
+      },
+      "wait": {
+        "type": "anyOf",
+        "conditions": [
+          {
+            "index": 0,
+            "kind": "timer",
+            "label": "wholeSeconds(remainingMs) timer",
+            "expression": "wholeSeconds(remainingMs)",
+            "span": {
+              "startLine": 292,
+              "startColumn": 23,
+              "endLine": 292,
+              "endColumn": 85
+            }
+          },
+          {
+            "index": 1,
+            "kind": "channel",
+            "label": "Decision.for 1",
+            "resourceId": "resource:channel:decisions",
+            "span": {
+              "startLine": 292,
+              "startColumn": 87,
+              "endLine": 292,
+              "endColumn": 105
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait:AwaitUndo:406:12",
+      "kind": "wait",
+      "name": "until",
+      "parentId": "step:AwaitUndo",
+      "phase": "wait_for",
+      "span": {
+        "startLine": 406,
+        "startColumn": 12,
+        "endLine": 406,
+        "endColumn": 108
+      },
+      "wait": {
+        "type": "until",
+        "conditions": [
+          {
+            "index": 0,
+            "kind": "timer",
+            "label": "wholeSeconds(performedAt + undoAfterMs - Date.now()) timer",
+            "expression": "wholeSeconds(performedAt + undoAfterMs - Date.now())",
+            "span": {
+              "startLine": 406,
+              "startColumn": 23,
+              "endLine": 406,
+              "endColumn": 107
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:0001",
+      "kind": "transition",
+      "from": "decision:step:AwaitDecision:308:12",
+      "to": "step:ConfirmAction",
+      "label": "goTo",
+      "span": {
+        "startLine": 308,
+        "startColumn": 12,
+        "endLine": 308,
+        "endColumn": 40
+      }
+    },
+    {
+      "id": "edge:0002",
+      "kind": "transition",
+      "from": "decision:step:AwaitUndo:410:12",
+      "to": "step:UndoAction",
+      "label": "goTo",
+      "span": {
+        "startLine": 410,
+        "startColumn": 12,
+        "endLine": 410,
+        "endColumn": 37
+      }
+    },
+    {
+      "id": "edge:0003",
+      "kind": "transition",
+      "from": "decision:step:CheckAction:273:14",
+      "to": "step:AwaitDecision",
+      "label": "goTo",
+      "span": {
+        "startLine": 273,
+        "startColumn": 14,
+        "endLine": 273,
+        "endColumn": 42
+      }
+    },
+    {
+      "id": "edge:0004",
+      "kind": "transition",
+      "from": "decision:step:CheckAction:276:12",
+      "to": "step:ConfirmAction",
+      "label": "goTo",
+      "span": {
+        "startLine": 276,
+        "startColumn": 12,
+        "endLine": 276,
+        "endColumn": 40
+      }
+    },
+    {
+      "id": "edge:0005",
+      "kind": "transition",
+      "from": "decision:step:ConfirmAction:362:12",
+      "to": "step:PerformAction",
+      "label": "goTo",
+      "span": {
+        "startLine": 362,
+        "startColumn": 12,
+        "endLine": 362,
+        "endColumn": 40
+      }
+    },
+    {
+      "id": "edge:0006",
+      "kind": "transition",
+      "from": "decision:step:PerformAction:389:14",
+      "to": "step:AwaitUndo",
+      "label": "goTo",
+      "span": {
+        "startLine": 389,
+        "startColumn": 14,
+        "endLine": 389,
+        "endColumn": 38
+      }
+    },
+    {
+      "id": "edge:0007",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionAdvice",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 526,
+        "startColumn": 26,
+        "endLine": 526,
+        "endColumn": 51
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0008",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionAdvice",
+      "to": "rpc:getDexSummary",
+      "label": "get",
+      "span": {
+        "startLine": 504,
+        "startColumn": 26,
+        "endLine": 504,
+        "endColumn": 51
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0009",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionArguments",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 527,
+        "startColumn": 29,
+        "endLine": 527,
+        "endColumn": 57
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0010",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionPlan",
+      "to": "rpc:decideAction",
+      "label": "get",
+      "span": {
+        "startLine": 579,
+        "startColumn": 53,
+        "endLine": 579,
+        "endColumn": 76
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0011",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionPlan",
+      "to": "rpc:decideFromDexWeb",
+      "label": "get",
+      "span": {
+        "startLine": 579,
+        "startColumn": 53,
+        "endLine": 579,
+        "endColumn": 76
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0012",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionPlan",
+      "to": "step:AwaitDecision",
+      "label": "get",
+      "span": {
+        "startLine": 300,
+        "startColumn": 82,
+        "endLine": 300,
+        "endColumn": 105
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0013",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionPlan",
+      "to": "step:AwaitUndo",
+      "label": "get",
+      "span": {
+        "startLine": 405,
+        "startColumn": 25,
+        "endLine": 405,
+        "endColumn": 48
+      },
+      "metadata": {
+        "phase": "wait_for"
+      }
+    },
+    {
+      "id": "edge:0014",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionPlan",
+      "to": "step:ConfirmAction",
+      "label": "get",
+      "span": {
+        "startLine": 327,
+        "startColumn": 18,
+        "endLine": 327,
+        "endColumn": 41
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0015",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionPlan",
+      "to": "step:PerformAction",
+      "label": "get",
+      "span": {
+        "startLine": 385,
+        "startColumn": 25,
+        "endLine": 385,
+        "endColumn": 48
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0016",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionRequest",
+      "to": "rpc:decideAction",
+      "label": "get",
+      "span": {
+        "startLine": 566,
+        "startColumn": 19,
+        "endLine": 566,
+        "endColumn": 45
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0017",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionRequest",
+      "to": "rpc:decideFromDexWeb",
+      "label": "get",
+      "span": {
+        "startLine": 566,
+        "startColumn": 19,
+        "endLine": 566,
+        "endColumn": 45
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0018",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionState",
+      "to": "rpc:decideAction",
+      "label": "get",
+      "span": {
+        "startLine": 564,
+        "startColumn": 17,
+        "endLine": 564,
+        "endColumn": 41
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0019",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionState",
+      "to": "rpc:decideFromDexWeb",
+      "label": "get",
+      "span": {
+        "startLine": 564,
+        "startColumn": 17,
+        "endLine": 564,
+        "endColumn": 41
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0020",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionState",
+      "to": "step:RecordFailure",
+      "label": "get",
+      "span": {
+        "startLine": 445,
+        "startColumn": 19,
+        "endLine": 445,
+        "endColumn": 43
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0021",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionStatus",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 525,
+        "startColumn": 26,
+        "endLine": 525,
+        "endColumn": 51
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0022",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionStatus",
+      "to": "rpc:getDexSummary",
+      "label": "get",
+      "span": {
+        "startLine": 503,
+        "startColumn": 26,
+        "endLine": 503,
+        "endColumn": 51
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0023",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionSubtitle",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 524,
+        "startColumn": 28,
+        "endLine": 524,
+        "endColumn": 55
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0024",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionSubtitle",
+      "to": "rpc:getDexSummary",
+      "label": "get",
+      "span": {
+        "startLine": 502,
+        "startColumn": 28,
+        "endLine": 502,
+        "endColumn": 55
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0025",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionTitle",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 523,
+        "startColumn": 25,
+        "endLine": 523,
+        "endColumn": 49
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0026",
+      "kind": "resource_read",
+      "from": "resource:attribute:actionTitle",
+      "to": "rpc:getDexSummary",
+      "label": "get",
+      "span": {
+        "startLine": 501,
+        "startColumn": 25,
+        "endLine": 501,
+        "endColumn": 49
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0027",
+      "kind": "resource_read",
+      "from": "resource:attribute:agentReason",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 530,
+        "startColumn": 25,
+        "endLine": 530,
+        "endColumn": 49
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0028",
+      "kind": "resource_read",
+      "from": "resource:attribute:approvalExpiresAt",
+      "to": "rpc:decideAction",
+      "label": "get",
+      "span": {
+        "startLine": 573,
+        "startColumn": 33,
+        "endLine": 573,
+        "endColumn": 63
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0029",
+      "kind": "resource_read",
+      "from": "resource:attribute:approvalExpiresAt",
+      "to": "rpc:decideFromDexWeb",
+      "label": "get",
+      "span": {
+        "startLine": 573,
+        "startColumn": 33,
+        "endLine": 573,
+        "endColumn": 63
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0030",
+      "kind": "resource_read",
+      "from": "resource:attribute:approvalExpiresAt",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 531,
+        "startColumn": 32,
+        "endLine": 531,
+        "endColumn": 62
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0031",
+      "kind": "resource_read",
+      "from": "resource:attribute:approvalExpiresAt",
+      "to": "step:AwaitDecision",
+      "label": "get",
+      "span": {
+        "startLine": 291,
+        "startColumn": 36,
+        "endLine": 291,
+        "endColumn": 66
+      },
+      "metadata": {
+        "phase": "wait_for"
+      }
+    },
+    {
+      "id": "edge:0032",
+      "kind": "resource_read",
+      "from": "resource:attribute:decidedBy",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 532,
+        "startColumn": 23,
+        "endLine": 532,
+        "endColumn": 45
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0033",
+      "kind": "resource_read",
+      "from": "resource:attribute:decision",
+      "to": "step:AwaitDecision",
+      "label": "get",
+      "span": {
+        "startLine": 297,
+        "startColumn": 19,
+        "endLine": 297,
+        "endColumn": 40
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0034",
+      "kind": "resource_read",
+      "from": "resource:attribute:decision",
+      "to": "step:ConfirmAction",
+      "label": "get",
+      "span": {
+        "startLine": 336,
+        "startColumn": 19,
+        "endLine": 336,
+        "endColumn": 40
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0035",
+      "kind": "resource_read",
+      "from": "resource:attribute:gateSummary",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 529,
+        "startColumn": 25,
+        "endLine": 529,
+        "endColumn": 49
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0036",
+      "kind": "resource_read",
+      "from": "resource:attribute:outcome",
+      "to": "step:AwaitUndo",
+      "label": "get",
+      "span": {
+        "startLine": 404,
+        "startColumn": 36,
+        "endLine": 404,
+        "endColumn": 56
+      },
+      "metadata": {
+        "phase": "wait_for"
+      }
+    },
+    {
+      "id": "edge:0037",
+      "kind": "resource_read",
+      "from": "resource:attribute:outcome",
+      "to": "step:UndoAction",
+      "label": "get",
+      "span": {
+        "startLine": 431,
+        "startColumn": 36,
+        "endLine": 431,
+        "endColumn": 56
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0038",
+      "kind": "resource_read",
+      "from": "resource:attribute:payloadHash",
+      "to": "rpc:getDexDisplay",
+      "label": "get",
+      "span": {
+        "startLine": 528,
+        "startColumn": 25,
+        "endLine": 528,
+        "endColumn": 49
+      },
+      "metadata": {
+        "phase": "rpc"
+      }
+    },
+    {
+      "id": "edge:0039",
+      "kind": "wait_condition",
+      "from": "resource:channel:decisions",
+      "to": "wait:AwaitDecision:292:12",
+      "label": "Decision.for 1",
+      "span": {
+        "startLine": 292,
+        "startColumn": 87,
+        "endLine": 292,
+        "endColumn": 105
+      },
+      "metadata": {
+        "conditionIndex": 1
+      }
+    },
+    {
+      "id": "edge:0040",
+      "kind": "resource_lock",
+      "from": "rpc:decideAction",
+      "to": "resource:attribute:actionState",
+      "label": "lock",
+      "span": {
+        "startLine": 552,
+        "startColumn": 72,
+        "endLine": 552,
+        "endColumn": 90
+      },
+      "metadata": {
+        "phase": "rpc",
+        "rpcName": "decideAction"
+      }
+    },
+    {
+      "id": "edge:0041",
+      "kind": "resource_write",
+      "from": "rpc:decideAction",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0042",
+      "kind": "resource_write",
+      "from": "rpc:decideAction",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0043",
+      "kind": "resource_write",
+      "from": "rpc:decideAction",
+      "to": "resource:attribute:decidedBy",
+      "label": "set",
+      "span": {
+        "startLine": 600,
+        "startColumn": 3,
+        "endLine": 600,
+        "endColumn": 167
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0044",
+      "kind": "resource_write",
+      "from": "rpc:decideAction",
+      "to": "resource:attribute:decision",
+      "label": "set",
+      "span": {
+        "startLine": 599,
+        "startColumn": 3,
+        "endLine": 599,
+        "endColumn": 31
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0045",
+      "kind": "resource_publish",
+      "from": "rpc:decideAction",
+      "to": "resource:channel:decisions",
+      "label": "publish",
+      "span": {
+        "startLine": 601,
+        "startColumn": 3,
+        "endLine": 601,
+        "endColumn": 36
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0046",
+      "kind": "resource_lock",
+      "from": "rpc:decideFromDexWeb",
+      "to": "resource:attribute:actionState",
+      "label": "lock",
+      "span": {
+        "startLine": 557,
+        "startColumn": 20,
+        "endLine": 557,
+        "endColumn": 38
+      },
+      "metadata": {
+        "phase": "rpc",
+        "rpcName": "decideFromDexWeb"
+      }
+    },
+    {
+      "id": "edge:0047",
+      "kind": "resource_write",
+      "from": "rpc:decideFromDexWeb",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0048",
+      "kind": "resource_write",
+      "from": "rpc:decideFromDexWeb",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0049",
+      "kind": "resource_write",
+      "from": "rpc:decideFromDexWeb",
+      "to": "resource:attribute:decidedBy",
+      "label": "set",
+      "span": {
+        "startLine": 600,
+        "startColumn": 3,
+        "endLine": 600,
+        "endColumn": 167
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0050",
+      "kind": "resource_write",
+      "from": "rpc:decideFromDexWeb",
+      "to": "resource:attribute:decision",
+      "label": "set",
+      "span": {
+        "startLine": 599,
+        "startColumn": 3,
+        "endLine": 599,
+        "endColumn": 31
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0051",
+      "kind": "resource_publish",
+      "from": "rpc:decideFromDexWeb",
+      "to": "resource:channel:decisions",
+      "label": "publish",
+      "span": {
+        "startLine": 601,
+        "startColumn": 3,
+        "endLine": 601,
+        "endColumn": 36
+      },
+      "metadata": {
+        "function": "takeDecision",
+        "phase": "rpc",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0052",
+      "kind": "resource_write",
+      "from": "step:AwaitDecision",
+      "to": "resource:attribute:actionAdvice",
+      "label": "delete",
+      "span": {
+        "startLine": 298,
+        "startColumn": 5,
+        "endLine": 298,
+        "endColumn": 33
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0053",
+      "kind": "resource_write",
+      "from": "step:AwaitDecision",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0054",
+      "kind": "resource_write",
+      "from": "step:AwaitDecision",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0055",
+      "kind": "resource_write",
+      "from": "step:AwaitUndo",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0056",
+      "kind": "resource_write",
+      "from": "step:AwaitUndo",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0057",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:actionAdvice",
+      "label": "set",
+      "span": {
+        "startLine": 266,
+        "startColumn": 7,
+        "endLine": 271,
+        "endColumn": 8
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0058",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:actionPlan",
+      "label": "set",
+      "span": {
+        "startLine": 261,
+        "startColumn": 5,
+        "endLine": 261,
+        "endColumn": 34
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0059",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:actionRequest",
+      "label": "set",
+      "span": {
+        "startLine": 242,
+        "startColumn": 5,
+        "endLine": 242,
+        "endColumn": 40
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0060",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0061",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0062",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:actionTitle",
+      "label": "set",
+      "span": {
+        "startLine": 262,
+        "startColumn": 5,
+        "endLine": 262,
+        "endColumn": 68
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0063",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:approvalExpiresAt",
+      "label": "set",
+      "span": {
+        "startLine": 265,
+        "startColumn": 7,
+        "endLine": 265,
+        "endColumn": 48
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0064",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:payloadHash",
+      "label": "set",
+      "span": {
+        "startLine": 243,
+        "startColumn": 5,
+        "endLine": 243,
+        "endColumn": 50
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0065",
+      "kind": "resource_write",
+      "from": "step:CheckAction",
+      "to": "resource:attribute:refusal",
+      "label": "set",
+      "span": {
+        "startLine": 248,
+        "startColumn": 7,
+        "endLine": 248,
+        "endColumn": 43
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0066",
+      "kind": "failure_transition",
+      "from": "step:CheckAction",
+      "to": "step:RecordFailure",
+      "label": "Execute failure",
+      "span": {
+        "startLine": 620,
+        "startColumn": 21,
+        "endLine": 620,
+        "endColumn": 60
+      },
+      "metadata": {
+        "skipWaitFor": true
+      }
+    },
+    {
+      "id": "edge:0067",
+      "kind": "resource_write",
+      "from": "step:ConfirmAction",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0068",
+      "kind": "resource_write",
+      "from": "step:ConfirmAction",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0069",
+      "kind": "resource_write",
+      "from": "step:ConfirmAction",
+      "to": "resource:attribute:refusal",
+      "label": "set",
+      "span": {
+        "startLine": 331,
+        "startColumn": 7,
+        "endLine": 331,
+        "endColumn": 43
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0070",
+      "kind": "failure_transition",
+      "from": "step:ConfirmAction",
+      "to": "step:RecordFailure",
+      "label": "Execute failure",
+      "span": {
+        "startLine": 620,
+        "startColumn": 21,
+        "endLine": 620,
+        "endColumn": 60
+      },
+      "metadata": {
+        "skipWaitFor": true
+      }
+    },
+    {
+      "id": "edge:0071",
+      "kind": "resource_write",
+      "from": "step:PerformAction",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0072",
+      "kind": "resource_write",
+      "from": "step:PerformAction",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0073",
+      "kind": "resource_write",
+      "from": "step:PerformAction",
+      "to": "resource:attribute:outcome",
+      "label": "set",
+      "span": {
+        "startLine": 384,
+        "startColumn": 5,
+        "endLine": 384,
+        "endColumn": 73
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0074",
+      "kind": "failure_transition",
+      "from": "step:PerformAction",
+      "to": "step:RecordFailure",
+      "label": "Execute failure",
+      "span": {
+        "startLine": 620,
+        "startColumn": 21,
+        "endLine": 620,
+        "endColumn": 60
+      },
+      "metadata": {
+        "skipWaitFor": true
+      }
+    },
+    {
+      "id": "edge:0075",
+      "kind": "resource_write",
+      "from": "step:RecordFailure",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0076",
+      "kind": "resource_write",
+      "from": "step:RecordFailure",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0077",
+      "kind": "resource_write",
+      "from": "step:RecordFailure",
+      "to": "resource:attribute:failure",
+      "label": "set",
+      "span": {
+        "startLine": 452,
+        "startColumn": 5,
+        "endLine": 452,
+        "endColumn": 33
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0078",
+      "kind": "resource_write",
+      "from": "step:UndoAction",
+      "to": "resource:attribute:actionState",
+      "label": "set",
+      "span": {
+        "startLine": 612,
+        "startColumn": 3,
+        "endLine": 612,
+        "endColumn": 34
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0079",
+      "kind": "resource_write",
+      "from": "step:UndoAction",
+      "to": "resource:attribute:actionStatus",
+      "label": "set",
+      "span": {
+        "startLine": 613,
+        "startColumn": 3,
+        "endLine": 613,
+        "endColumn": 50
+      },
+      "metadata": {
+        "function": "setState",
+        "phase": "execute",
+        "via": "helper"
+      }
+    },
+    {
+      "id": "edge:0080",
+      "kind": "resource_write",
+      "from": "step:UndoAction",
+      "to": "resource:attribute:undoOutcome",
+      "label": "set",
+      "span": {
+        "startLine": 430,
+        "startColumn": 5,
+        "endLine": 430,
+        "endColumn": 74
+      },
+      "metadata": {
+        "phase": "execute"
+      }
+    },
+    {
+      "id": "edge:0081",
+      "kind": "failure_transition",
+      "from": "step:UndoAction",
+      "to": "step:RecordFailure",
+      "label": "Execute failure",
+      "span": {
+        "startLine": 620,
+        "startColumn": 21,
+        "endLine": 620,
+        "endColumn": 60
+      },
+      "metadata": {
+        "skipWaitFor": true
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "start_input_unresolved",
+      "message": "Start Step CheckAction input cannot drive a form: field arguments: type Readonly\u003cRecord\u003cstring, unknown\u003e\u003e cannot be resolved in this file",
+      "span": {
+        "startLine": 240,
+        "startColumn": 56,
+        "endLine": 240,
+        "endColumn": 69
+      }
+    },
+    {
+      "severity": "warning",
+      "code": "unused_resource",
+      "message": "attribute agent-session has no direct access in the source file",
+      "span": {
+        "startLine": 220,
+        "startColumn": 29,
+        "endLine": 220,
+        "endColumn": 123
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "approval",
+      "label": "Approval",
+      "stepIds": [
+        "step:AwaitDecision"
+      ]
+    },
+    {
+      "id": "act",
+      "label": "Act",
+      "stepIds": [
+        "step:ConfirmAction",
+        "step:PerformAction"
+      ]
+    },
+    {
+      "id": "undo",
+      "label": "Undo",
+      "stepIds": [
+        "step:AwaitUndo",
+        "step:UndoAction"
+      ]
+    },
+    {
+      "id": "failure",
+      "label": "Failure",
+      "stepIds": [
+        "step:RecordFailure"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Check",
+      "stepIds": [
+        "step:CheckAction"
+      ]
+    }
+  ],
+  "v2": {
+    "indexedAttributes": [
+      {
+        "attributeKey": "agent-session",
+        "indexKey": "keyword1",
+        "indexType": "keyword",
+        "valueType": "string",
+        "description": "Agent session"
+      }
+    ],
+    "summary": {
+      "rpcName": "GetDexSummary",
+      "fields": [
+        {
+          "attributeKey": "action-title",
+          "valueType": "string",
+          "editable": false,
+          "description": "Action",
+          "uiSlot": "title"
+        },
+        {
+          "attributeKey": "action-subtitle",
+          "valueType": "string",
+          "editable": false,
+          "description": "Asked by",
+          "uiSlot": "subtitle"
+        },
+        {
+          "attributeKey": "action-status",
+          "valueType": "string",
+          "editable": false,
+          "description": "Status",
+          "uiSlot": "status"
+        },
+        {
+          "attributeKey": "action-advice",
+          "valueType": "string",
+          "editable": false,
+          "description": "What to do",
+          "uiSlot": "recommendation"
+        }
+      ]
+    },
+    "display": {
+      "rpcName": "GetDexDisplay",
+      "fields": [
+        {
+          "attributeKey": "action-title",
+          "valueType": "string",
+          "editable": false,
+          "description": "Action",
+          "uiSlot": "title"
+        },
+        {
+          "attributeKey": "action-subtitle",
+          "valueType": "string",
+          "editable": false,
+          "description": "Asked by",
+          "uiSlot": "subtitle"
+        },
+        {
+          "attributeKey": "action-status",
+          "valueType": "string",
+          "editable": false,
+          "description": "Status",
+          "uiSlot": "status"
+        },
+        {
+          "attributeKey": "action-advice",
+          "valueType": "string",
+          "editable": false,
+          "description": "What to do",
+          "uiSlot": "recommendation"
+        },
+        {
+          "attributeKey": "action-arguments",
+          "valueType": "string",
+          "editable": false,
+          "description": "Arguments (exactly what will run)"
+        },
+        {
+          "attributeKey": "payload-hash",
+          "valueType": "string",
+          "editable": false,
+          "description": "Payload hash"
+        },
+        {
+          "attributeKey": "gate-summary",
+          "valueType": "string",
+          "editable": false,
+          "description": "Caller's policy gate"
+        },
+        {
+          "attributeKey": "agent-reason",
+          "valueType": "string",
+          "editable": false,
+          "description": "Agent's account (unverified)"
+        },
+        {
+          "attributeKey": "approval-expires-at",
+          "valueType": "string",
+          "editable": false,
+          "description": "Approval window closes"
+        },
+        {
+          "attributeKey": "decided-by",
+          "valueType": "string",
+          "editable": false,
+          "description": "Decision"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "rpcName": "decideFromDexWeb",
+        "label": "Decide",
+        "requiredPermission": "guarded-actions.approve",
+        "condition": {
+          "attributeKey": "action-state",
+          "operator": "in",
+          "values": [
+            "pending_approval"
+          ]
+        },
+        "input": {
+          "kind": "object",
+          "fields": [
+            {
+              "fieldName": "decision",
+              "valueType": "string",
+              "source": "user",
+              "required": true,
+              "description": "approve or reject"
+            },
+            {
+              "fieldName": "approver",
+              "valueType": "string",
+              "source": "user",
+              "required": true,
+              "description": "Your name or ID, recorded as the approver (not the person the agent acts for)"
+            },
+            {
+              "fieldName": "payloadHash",
+              "valueType": "string",
+              "source": "attribute",
+              "attributeKey": "payload-hash",
+              "required": true,
+              "description": "The payload hash you checked"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

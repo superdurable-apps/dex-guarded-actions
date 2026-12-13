@@ -1,0 +1,25 @@
+{
+  "name": "dex-guarded-actions",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || ^24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test --test-concurrency=1 --test-timeout=120000 'test/*.test.ts'",
+    "render": "SOURCE_DATE_EPOCH=0 dexcli visualize src/flow/guarded-action-flow.ts --language typescript --schema-version 2.0 --json --out flow-definitions/guarded-action-flow",
+    "start": "node src/main.ts all"
+  },
+  "dependencies": {
+    "@superdurable/dex": "1.45.17"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  },
+  "description": "High-risk actions an AI agent can ask for but not perform on its own: each action is a durable Dex workflow, listed as an MCP tool, with approval and payload checks."
+}
